@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LanguageBuddy AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🌍 LanguageBuddy AI</div>
+    <select id="language" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="kn">Kannada</option>
+        <option value="hi">Hindi</option>
+        <option value="te">Telugu</option>
+        <option value="ta">Tamil</option>
+    </select>
+</header>
+
+<section class="hero">
+    <h1 id="welcome">Learn Languages with AI! 🚀</h1>
+    <p id="subtitle">Speak confidently. Learn daily. Explore the world.</p>
+    <button onclick="speakText('Welcome to LanguageBuddy AI')">
+        🔊 Listen to Welcome
+    </button>
+</section>
+
+<main>
+
+    <section class="stats">
+        <div class="card">
+            <h3>📚 Words Learned</h3>
+            <h2 id="wordCount">0</h2>
+        </div>
+        <div class="card">
+            <h3>🏆 Quiz Score</h3>
+            <h2 id="quizScore">0</h2>
+        </div>
+        <div class="card">
+            <h3>🔥 Learning Streak</h3>
+            <h2>1 Day</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>📖 Vocabulary Learning</h2>
+
+        <label>Select a category</label>
+        <select id="category" onchange="loadWords()">
+            <option value="greetings">Greetings</option>
+            <option value="education">Education</option>
+            <option value="daily">Daily Life</option>
+            <option value="nature">Nature</option>
+        </select>
+
+        <div id="wordList" class="word-grid"></div>
+    </section>
+
+    <section class="panel">
+        <h2>🎤 Pronunciation Practice</h2>
+        <p>Type a word or sentence and listen to its pronunciation.</p>
+
+        <input id="speechText" placeholder="Enter a word or sentence">
+
+        <button onclick="speakInput()">🔊 Listen</button>
+        <button onclick="startSpeaking()">🎤 Speak Now</button>
+
+        <div id="speechResult" class="result">
+            Your speech result will appear here.
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>🧠 Language Quiz</h2>
+        <p id="question">Click the button to start your quiz.</p>
+
+        <div id="options"></div>
+
+        <p id="quizResult"></p>
+
+        <button onclick="nextQuestion()">Next Question ➡️</button>
+    </section>
+
+    <section class="panel">
+        <h2>🤖 AI Language Assistant</h2>
+        <p>Ask questions and practise simple conversations.</p>
+
+        <div id="chatMessages" class="chat">
+            <p class="bot">Hello! I am your LanguageBuddy AI. Ask me about words, greetings or language learning!</p>
+        </div>
+
+        <div class="chat-input">
+            <input id="chatInput"
+                   placeholder="Type your message here...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>🌟 Daily Learning Tip</h2>
+        <p id="dailyTip">
+            Practise at least five new words every day!
+        </p>
+        <button onclick="newTip()">New Learning Tip</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>🌍 LanguageBuddy AI | Learn Today, Speak Tomorrow!</p>
+    <p>AI Hackathon Demonstration Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
